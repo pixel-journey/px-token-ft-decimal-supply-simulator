@@ -97,3 +97,18 @@ export function canRepresentWhole(whole: bigint, precision: number): boolean {
     return false;
   }
 }
+
+/** Units still issuable under maxSupply. */
+export function roomToMax(state: TokenState): bigint {
+  return state.spec.maxSupply - state.supply;
+}
+
+/** True when issue(amount) would succeed. */
+export function canIssue(state: TokenState, amount: bigint): boolean {
+  try {
+    issue(state, amount);
+    return true;
+  } catch {
+    return false;
+  }
+}
