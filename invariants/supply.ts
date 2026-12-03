@@ -112,3 +112,8 @@ export function canIssue(state: TokenState, amount: bigint): boolean {
     return false;
   }
 }
+
+/** True when circulating supply has reached maxSupply. */
+export function isAtMax(state: TokenState): boolean {
+  return state.supply === state.spec.maxSupply;
+}
