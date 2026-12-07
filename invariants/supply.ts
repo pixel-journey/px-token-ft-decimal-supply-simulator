@@ -131,3 +131,8 @@ export function isAtMax(state: TokenState): boolean {
 export function isEmptySupply(state: TokenState): boolean {
   return state.supply === 0n;
 }
+
+/** True when some units circulate but maxSupply is not yet reached. */
+export function isPartialSupply(state: TokenState): boolean {
+  return state.supply > 0n && state.supply < state.spec.maxSupply;
+}
