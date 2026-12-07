@@ -81,7 +81,6 @@ export function wholeToAmount(whole: bigint, precision: number): bigint {
   if (typeof whole !== "bigint" || whole < 0n) throw new Error("whole must be a non-negative bigint");
   let scale = 1n;
   for (let i = 0; i < precision; i++) scale *= 10n;
-  // overflow guard: whole * scale <= MAX_AMOUNT
   if (whole > 0n && scale > MAX_AMOUNT / whole) {
     throw new Error("whole*scale exceeds MAX_AMOUNT");
   }
@@ -107,6 +106,16 @@ export function roomToMax(state: TokenState): bigint {
 export function canIssue(state: TokenState, amount: bigint): boolean {
   try {
     issue(state, amount);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** True when retire(amount) would succeed. */
+export function canRetire(state: TokenState, amount: bigint): boolean {
+  try {
+    retire(state, amount);
     return true;
   } catch {
     return false;
