@@ -117,3 +117,8 @@ export function canIssue(state: TokenState, amount: bigint): boolean {
 export function isAtMax(state: TokenState): boolean {
   return state.supply === state.spec.maxSupply;
 }
+
+/** True when no units are in circulation. */
+export function isEmptySupply(state: TokenState): boolean {
+  return state.supply === 0n;
+}
