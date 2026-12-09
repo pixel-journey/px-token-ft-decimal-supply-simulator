@@ -137,6 +137,11 @@ export function isPartialSupply(state: TokenState): boolean {
   return state.supply > 0n && state.supply < state.spec.maxSupply;
 }
 
+/** True when no units remain issuable under maxSupply. */
+export function isZeroRoom(state: TokenState): boolean {
+  return roomToMax(state) === 0n;
+}
+
 /** Floor basis points of maxSupply currently in circulation (0–10000). */
 export function circulationBps(state: TokenState): bigint {
   return (state.supply * 10_000n) / state.spec.maxSupply;
