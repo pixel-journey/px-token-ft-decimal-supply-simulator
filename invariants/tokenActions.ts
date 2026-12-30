@@ -3,7 +3,7 @@
  * Does not broadcast. Quantity strings use the lab's precision.
  */
 
-import { MAX_AMOUNT, assertPrecision, assertSymbol } from "./supply";
+import { MAX_AMOUNT, assertPrecision, assertSymbol } from "./supply.ts";
 
 export type Auth = { actor: string; permission: string };
 
