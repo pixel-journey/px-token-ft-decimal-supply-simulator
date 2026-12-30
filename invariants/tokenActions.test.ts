@@ -1,16 +1,17 @@
-import { describe, expect, it } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import {
   actionsDoNotTrackSupply,
   buildCreateAction,
   buildIssueAction,
   buildRetireAction,
   formatQuantity,
-} from "./tokenActions";
-import { MAX_AMOUNT } from "./supply";
+} from "./tokenActions.ts";
+import { MAX_AMOUNT } from "./supply.ts";
 
 describe("tokenActions", () => {
   it("formats precision 8 and builds create/issue/retire", () => {
-    expect(formatQuantity(1_0000_0000n, 8, "PXJ")).toBe("1.00000000 PXJ");
+    assert.equal(formatQuantity(1_0000_0000n, 8, "PXJ"), "1.00000000 PXJ");
 
     const c = buildCreateAction({
       issuer: "token.pxj",
@@ -19,10 +20,10 @@ describe("tokenActions", () => {
       symbol: "PXJ",
       contract: "token.pxj",
     });
-    expect(c.ok).toBe(true);
+    assert.equal(c.ok, true);
     if (c.ok) {
-      expect(c.actions[0].name).toBe("create");
-      expect(c.executed).toBe(false);
+      assert.equal(c.actions[0].name, "create");
+      assert.equal(c.executed, false);
     }
 
     const i = buildIssueAction({
@@ -33,8 +34,8 @@ describe("tokenActions", () => {
       symbol: "PXJ",
       contract: "token.pxj",
     });
-    expect(i.ok).toBe(true);
-    if (i.ok) expect(i.actions[0].name).toBe("issue");
+    assert.equal(i.ok, true);
+    if (i.ok) assert.equal(i.actions[0].name, "issue");
 
     const r = buildRetireAction({
       issuer: "token.pxj",
@@ -43,10 +44,10 @@ describe("tokenActions", () => {
       symbol: "PXJ",
       contract: "token.pxj",
     });
-    expect(r.ok).toBe(true);
-    if (r.ok) expect(r.actions[0].name).toBe("retire");
+    assert.equal(r.ok, true);
+    if (r.ok) assert.equal(r.actions[0].name, "retire");
 
-    expect(
+    assert.equal(
       buildIssueAction({
         issuer: "token.pxj",
         to: "alice",
@@ -54,8 +55,8 @@ describe("tokenActions", () => {
         precision: 8,
         symbol: "PXJ",
       }).ok
-    ).toBe(false);
+    , false);
 
-    expect(actionsDoNotTrackSupply()).toBe(true);
+    assert.equal(actionsDoNotTrackSupply(), true);
   });
 });
